@@ -6,7 +6,6 @@ import com.clothes.catalogue.repository.CategoryRepository;
 import com.clothes.catalogue.service.general.CategoriesService;
 import com.clothes.catalogue.service.payload.CategoryResponse;
 import jakarta.persistence.EntityNotFoundException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,11 +14,14 @@ import java.util.stream.Collectors;
 
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class CategoriesServiceImpl implements CategoriesService {
 
     private final CategoryRepository categoryRepository;
+
+    public CategoriesServiceImpl(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
 
     @Override
     public CategoryResponse createCategory(NewCategoryPayload payload) {

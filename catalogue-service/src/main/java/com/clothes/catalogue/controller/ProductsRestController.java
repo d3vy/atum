@@ -11,7 +11,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
@@ -22,11 +21,14 @@ import java.util.Map;
 
 
 @RestController
-@RequiredArgsConstructor
-@RequestMapping("api/v1/catalogue/products")
+@RequestMapping("/api/v1/catalogue/products")
 public class ProductsRestController {
 
     private final ProductsService productsService;
+
+    public ProductsRestController(ProductsService productsService) {
+        this.productsService = productsService;
+    }
 
 
     @GetMapping
@@ -34,10 +36,10 @@ public class ProductsRestController {
             security = @SecurityRequirement(name = "keycloak")
     )
     public Iterable<Product> findAllProducts(
-            @RequestParam(name = "filter", required = false) String filter) {
-        return this.productsService.findAllProducts(filter);
+            @RequestParam(name = "productFilter", required = false) String productFilter,
+            @RequestParam(name = "categoryFilter", required = false) Integer categoryFilter) {
+        return this.productsService.findAllProducts(productFilter, categoryFilter);
     }
-
 
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)

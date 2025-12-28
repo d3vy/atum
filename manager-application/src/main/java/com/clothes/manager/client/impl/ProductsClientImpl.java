@@ -8,9 +8,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.List;
-import java.util.Set;
+import java.util.Optional;
 
 
 @Slf4j
@@ -25,36 +26,30 @@ public class ProductsClientImpl implements ProductsClient {
         log.info("Fetching all products with filter: {}", filter);
         return this.restClient
                 .get()
-                .uri("/api/v1/catalogue/products?filter={filter}", filter)
+                .uri("/api/v1/catalogue/products?productFilter={filter}", filter)
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {
                 });
     }
 
     @Override
-    public List<Product> findAllProducts(String filter, Integer filterCategory) {
-        log.info("Fetching products with filter: '{}' and categoryId: {}", filter, filterCategory);
+    public List<Product> findAllProductsByCategory(String productFilter, Integer categoryFilter) {
+        log.info("Fetching products with productFilter: '{}' and categoryFilter: {}", productFilter, categoryFilter);
 
-        var uriBuilder = new StringBuilder("/api/v1/catalogue/products?");
+        String uri = UriComponentsBuilder
+                .fromPath("/api/v1/catalogue/products")
+                .queryParamIfPresent("productFilter",
+                        Optional.ofNullable(productFilter).filter(f -> !f.isBlank()))
+                .queryParamIfPresent("categoryFilter",
+                        Optional.ofNullable(categoryFilter))
+                .build()
+                .toUriString();
 
-        if (filter != null && !filter.isBlank()) {
-            uriBuilder.append("filter=").append(filter).append("&");
-        }
-
-        if (filterCategory != null) {
-            uriBuilder.append("categoryId=").append(filterCategory).append("&");
-        }
-
-        if (uriBuilder.charAt(uriBuilder.length() - 1) == '&' || uriBuilder.charAt(uriBuilder.length() - 1) == '?') {
-            uriBuilder.deleteCharAt(uriBuilder.length() - 1);
-        }
-
-        return this.restClient
+        return restClient
                 .get()
-                .uri(uriBuilder.toString())
+                .uri(uri)
                 .retrieve()
-                .body(new ParameterizedTypeReference<>() {
-                });
+                .body(new ParameterizedTypeReference<List<Product>>() {});
     }
 
 
@@ -69,30 +64,5 @@ public class ProductsClientImpl implements ProductsClient {
                 .body(payload)
                 .retrieve()
                 .body(Product.class);
-    }
-
-    @Override
-    public List<Product> findAllProductsByFilterAndCategoryIds(String filter, Set<Integer> categoryIdsForFilter) {
-
-        var uriBuilder = new StringBuilder("/api/v1/catalogue/products?");
-
-        if (filter != null && !filter.isBlank()) {
-            uriBuilder.append("filter=").append(filter).append("&");
-        }
-
-        for (Integer categoryId : categoryIdsForFilter) {
-            uriBuilder.append("categoryId=").append(categoryId).append("&");
-        }
-
-        if (uriBuilder.charAt(uriBuilder.length() - 1) == '&') {
-            uriBuilder.deleteCharAt(uriBuilder.length() - 1);
-        }
-
-        return this.restClient
-                .get()
-                .uri(uriBuilder.toString())
-                .retrieve()
-                .body(new ParameterizedTypeReference<>() {
-                });
     }
 }

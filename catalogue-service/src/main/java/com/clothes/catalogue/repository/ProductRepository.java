@@ -15,23 +15,20 @@ public interface ProductRepository extends CrudRepository<Product, Integer> {
 
 
     @Query(
-            value = "SELECT * FROM catalogue.products WHERE title ILIKE :filter",
+            value = "SELECT * FROM catalogue.products WHERE title ILIKE :productFilter",
             nativeQuery = true
     )
-    Iterable<Product> findAllByTitleLikeIgnoreCase(@Param("filter") String filter);
+    Iterable<Product> findAllByTitleLikeIgnoreCase(@Param("productFilter") String productFilter);
 
     @Query(
             value = """
                     SELECT * FROM catalogue.products
-                    WHERE (:filter IS NULL OR title ILIKE :filter)
-                      AND (:categoryId IS NULL OR category_id = :categoryId)
+                    WHERE (:productFilter IS NULL OR title ILIKE CONCAT('%', :productFilter, '%'))
+                      AND (:categoryFilter IS NULL OR category_id = :categoryFilter)
                     """,
             nativeQuery = true
     )
-    List<Product> findFiltered(@Param("filter") String filter, @Param("categoryId") Integer categoryId);
-
-
-    List<Product> findProductByCategoryId(Integer categoryId);
+    List<Product> findFiltered(@Param("productFilter") String productFilter, @Param("categoryFilter") Integer categoryFilter);
 
     List<Product> findProductByCategoryIdIn(Set<Integer> categoryIds);
 }

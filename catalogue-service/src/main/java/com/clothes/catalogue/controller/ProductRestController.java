@@ -5,7 +5,6 @@ import com.clothes.catalogue.model.Product;
 import com.clothes.catalogue.service.general.CategoryService;
 import com.clothes.catalogue.service.general.ProductService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,12 +12,16 @@ import java.util.NoSuchElementException;
 
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("api/v1/catalogue/products/{productId:\\d+}")
 public class ProductRestController {
 
     private final ProductService productService;
     private final CategoryService categoryService;
+
+    public ProductRestController(ProductService productService, CategoryService categoryService) {
+        this.productService = productService;
+        this.categoryService = categoryService;
+    }
 
 
     @GetMapping

@@ -17,7 +17,7 @@ public class ProductsClientImpl implements ProductsClient {
     public Flux<Product> findAllProducts(String filter) {
         return this.webClient
                 .get()
-                .uri("/api/v1/catalogue/products?filter={filter}", filter)
+                .uri("/api/v1/catalogue/products?productFilter={filter}", filter)
                 .retrieve()
                 .bodyToFlux(Product.class);
     }

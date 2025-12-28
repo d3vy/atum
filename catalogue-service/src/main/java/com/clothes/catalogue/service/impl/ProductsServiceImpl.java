@@ -3,17 +3,20 @@ package com.clothes.catalogue.service.impl;
 import com.clothes.catalogue.model.Product;
 import com.clothes.catalogue.repository.ProductRepository;
 import com.clothes.catalogue.service.general.ProductsService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class ProductsServiceImpl implements ProductsService {
 
+    private static final Logger log = LoggerFactory.getLogger(ProductsServiceImpl.class);
     private final ProductRepository productRepository;
+
+    public ProductsServiceImpl(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
 
     @Override
@@ -28,9 +31,10 @@ public class ProductsServiceImpl implements ProductsService {
     }
 
     @Override
-    public Iterable<Product> findAllProducts(String filter, Integer categoryId) {
-        String titleFilter = (filter != null && !filter.isBlank() ? "%" + filter + "%" : null);
-        return this.productRepository.findFiltered(titleFilter, categoryId);
+    public Iterable<Product> findAllProducts(String productFilter, Integer categoryFilter) {
+        log.info("Filtering products with productFilter={} and categoryFilter={}", productFilter, categoryFilter);
+        String titleFilter = (productFilter != null && !productFilter.isBlank() ? "%" + productFilter + "%" : null);
+        return this.productRepository.findFiltered(titleFilter, categoryFilter);
     }
 
 

@@ -4,16 +4,18 @@ import com.clothes.catalogue.controller.payload.UpdateCategoryPayload;
 import com.clothes.catalogue.service.general.CategoryService;
 import com.clothes.catalogue.service.payload.CategoryResponse;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("api/v1/catalogue/categories/{categoryId}")
 public class CategoryRestController {
 
     private final CategoryService categoryService;
+
+    public CategoryRestController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
 
     @GetMapping
     public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Integer categoryId) {

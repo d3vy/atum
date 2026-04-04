@@ -4,17 +4,19 @@ import com.clothes.manager.client.general.CategoryClient;
 import com.clothes.manager.controller.payload.UpdateCategoryPayload;
 import com.clothes.manager.dto.Category;
 import com.clothes.manager.exception.error.BadRequestException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequiredArgsConstructor
 @RequestMapping("catalogue/categories/{categoryId:\\d+}")
 public class CategoryController {
 
     private final CategoryClient categoryClient;
+
+    public CategoryController(CategoryClient categoryClient) {
+        this.categoryClient = categoryClient;
+    }
 
     @ModelAttribute("category")
     public Category category(@PathVariable("categoryId") Integer categoryId) {
@@ -38,12 +40,12 @@ public class CategoryController {
             Model model
     ) {
         try {
-            this.categoryClient.updateCategory(category.id(), payload.title());
+            this.categoryClient.updateCategory(category.id(), payload.title(), payload.parentId());
             return "redirect:/catalogue/categories/%d".formatted(category.id());
         } catch (BadRequestException exception) {
             model.addAttribute("payload", payload);
             model.addAttribute("errors", exception.getErrors());
-            return "catalogue/categories/edit_category";
+            return "catalogue/categories/list";
         }
     }
 

@@ -7,7 +7,7 @@ public interface CategoryClient {
 
     Category findCategoryById(Integer categoryId);
 
-    void updateCategory(Integer categoryId, String title);
+    void updateCategory(Integer categoryId, String title, Integer parentId);
 
     void deleteCategory(Integer categoryId);
 

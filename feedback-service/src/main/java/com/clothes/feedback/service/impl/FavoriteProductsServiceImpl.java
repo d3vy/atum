@@ -3,7 +3,6 @@ package com.clothes.feedback.service.impl;
 import com.clothes.feedback.model.FavoriteProduct;
 import com.clothes.feedback.repository.FavoriteProductsRepository;
 import com.clothes.feedback.service.general.FavoriteProductsService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -11,10 +10,13 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class FavoriteProductsServiceImpl implements FavoriteProductsService {
 
     private final FavoriteProductsRepository favoriteProductsRepository;
+
+    public FavoriteProductsServiceImpl(FavoriteProductsRepository favoriteProductsRepository) {
+        this.favoriteProductsRepository = favoriteProductsRepository;
+    }
 
     @Override
     public Mono<FavoriteProduct> addProductToFavorites(Integer productId, String userId) {

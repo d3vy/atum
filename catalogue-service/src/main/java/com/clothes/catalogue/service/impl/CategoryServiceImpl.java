@@ -10,6 +10,9 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 @Transactional
 public class CategoryServiceImpl implements CategoryService {
@@ -20,6 +23,24 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryServiceImpl(CategoryRepository categoryRepository, CategoriesService categoriesService) {
         this.categoryRepository = categoryRepository;
         this.categoriesService = categoriesService;
+    }
+
+    @Override
+    public List<Integer> getCategoryAndChildrenIds(Integer categoryId) {
+        Category root = this.
+                categoryRepository.findById(categoryId)
+                .orElseThrow();
+
+        List<Integer> result = new ArrayList<>();
+        collectIds(root, result);
+        return result;
+    }
+
+    private void collectIds(Category category, List<Integer> ids) {
+        ids.add(category.getId());
+        for (Category child : category.getSubcategories()) {
+            collectIds(child, ids);
+        }
     }
 
     @Override
@@ -54,7 +75,7 @@ public class CategoryServiceImpl implements CategoryService {
                 throw new IllegalArgumentException("Cannot assign category to itself");
             }
         } else {
-            category.setParent(null);  // Если `parentId` null, делаем её корневой
+            category.setParent(null);
         }
 
         return categoriesService.toResponse(this.categoryRepository.save(category));

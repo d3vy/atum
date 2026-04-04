@@ -13,6 +13,15 @@ import java.util.Set;
 @Repository
 public interface ProductRepository extends CrudRepository<Product, Integer> {
 
+    @Query("""
+                SELECT p FROM Product p
+                WHERE (:title IS NULL OR p.title LIKE :title)
+                  AND (:categories IS NULL OR p.category.id IN :categories)
+            """)
+    List<Product> findFilteredByCategories(
+            @Param("title") String title,
+            @Param("categories") List<Integer> categories
+    );
 
     @Query(
             value = "SELECT * FROM catalogue.products WHERE title ILIKE :productFilter",

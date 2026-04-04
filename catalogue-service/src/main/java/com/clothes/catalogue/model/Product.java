@@ -23,6 +23,17 @@ public class Product {
     @Column(nullable = false)
     private String title;
 
+
+
+    @NotNull
+    @Size(min = 10, max = 1000)
+    @Column(nullable = false)
+    private String description;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private Category category;
+
     public Product() {
     }
 
@@ -64,13 +75,4 @@ public class Product {
     public void setCategory(Category category) {
         this.category = category;
     }
-
-    @NotNull
-    @Size(min = 10, max = 1000)
-    @Column(nullable = false)
-    private String description;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id")
-    private Category category;
 }

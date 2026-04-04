@@ -2,16 +2,18 @@ package com.clothes.customer.client.impl;
 
 import com.clothes.customer.client.general.ProductsClient;
 import com.clothes.customer.model.Product;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-@RequiredArgsConstructor
 public class ProductsClientImpl implements ProductsClient {
 
     private final WebClient webClient;
+
+    public ProductsClientImpl(WebClient webClient) {
+        this.webClient = webClient;
+    }
 
     @Override
     public Flux<Product> findAllProducts(String filter) {

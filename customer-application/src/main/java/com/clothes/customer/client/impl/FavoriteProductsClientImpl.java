@@ -3,19 +3,19 @@ package com.clothes.customer.client.impl;
 import com.clothes.customer.client.general.FavoriteProductsClient;
 import com.clothes.customer.client.payload.NewFavoriteProductPayload;
 import com.clothes.customer.model.FavoriteProduct;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-@Slf4j
-@RequiredArgsConstructor
 public class FavoriteProductsClientImpl implements FavoriteProductsClient {
 
     private final WebClient webClient;
+
+    public FavoriteProductsClientImpl(WebClient webClient) {
+        this.webClient = webClient;
+    }
 
     @Override
     public Flux<FavoriteProduct> findAllFavoriteProducts() {

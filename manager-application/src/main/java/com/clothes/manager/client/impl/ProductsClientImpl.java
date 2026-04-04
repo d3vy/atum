@@ -2,9 +2,10 @@ package com.clothes.manager.client.impl;
 
 import com.clothes.manager.client.general.ProductsClient;
 import com.clothes.manager.controller.payload.NewProductPayload;
+import com.clothes.manager.dto.Category;
 import com.clothes.manager.dto.Product;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
@@ -14,11 +15,15 @@ import java.util.List;
 import java.util.Optional;
 
 
-@Slf4j
-@RequiredArgsConstructor
 public class ProductsClientImpl implements ProductsClient {
 
+    private static final Logger log = LoggerFactory.getLogger(ProductsClientImpl.class);
+
     private final RestClient restClient;
+
+    public ProductsClientImpl(RestClient restClient) {
+        this.restClient = restClient;
+    }
 
 
     @Override
@@ -49,14 +54,16 @@ public class ProductsClientImpl implements ProductsClient {
                 .get()
                 .uri(uri)
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<Product>>() {});
+                .body(new ParameterizedTypeReference<>() {
+                });
     }
 
 
     @Override
-    public Product createProduct(String title, String description) {
+    public Product createProduct(String title, String description, Category category) {
         log.info("Creating a new product with title: {}", title);
-        NewProductPayload payload = new NewProductPayload(title, description);
+        Integer categoryId = category != null ? category.id() : null;
+        NewProductPayload payload = new NewProductPayload(title, description, categoryId);
         return this.restClient
                 .post()
                 .uri("/api/v1/catalogue/products")

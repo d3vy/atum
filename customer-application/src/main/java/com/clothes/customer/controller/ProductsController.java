@@ -3,7 +3,6 @@ package com.clothes.customer.controller;
 import com.clothes.customer.client.general.FavoriteProductsClient;
 import com.clothes.customer.client.general.ProductsClient;
 import com.clothes.customer.model.FavoriteProduct;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,12 +11,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import reactor.core.publisher.Mono;
 
 @Controller
-@RequiredArgsConstructor
 @RequestMapping("customer/products")
 public class ProductsController {
 
     private final ProductsClient productClient;
     private final FavoriteProductsClient favoriteProductsClient;
+
+    public ProductsController(ProductsClient productClient, FavoriteProductsClient favoriteProductsClient) {
+        this.productClient = productClient;
+        this.favoriteProductsClient = favoriteProductsClient;
+    }
 
     @GetMapping("list")
     public Mono<String> getProductsListPage(

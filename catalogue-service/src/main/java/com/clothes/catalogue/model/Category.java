@@ -5,17 +5,32 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
 
 import java.util.List;
+import java.util.Objects;
 
 @Entity
-@ToString(exclude = "subcategories")
-@EqualsAndHashCode(of = "id")
 @Table(schema = "catalogue", name = "categories")
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(nullable = false, updatable = false)
+    private Integer id;
+
+    @NotNull
+    @Size(min = 1, max = 50)
+    @Column(nullable = false)
+    private String title;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    @JsonIgnore
+    private Category parent;
+
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Category> subcategories;
 
     public Category() {
     }
@@ -59,22 +74,30 @@ public class Category {
         this.subcategories = subcategories;
     }
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(nullable = false, updatable = false)
-    private Integer id;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Category category = (Category) o;
+        return Objects.equals(id, category.id);
+    }
 
-    @NotNull
-    @Size(min = 1, max = 50)
-    @Column(nullable = false)
-    private String title;
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "parent_id")
-    @JsonIgnore
-    private Category parent;
-
-    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Category> subcategories;
+    @Override
+    public String toString() {
+        return "Category{"
+                + "id=" + id
+                + ", title='" + title + '\''
+                + ", parent=" + parent
+                + '}';
+    }
 
 }

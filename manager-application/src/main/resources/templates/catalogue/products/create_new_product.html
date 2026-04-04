@@ -31,6 +31,12 @@
                       class="border border-gray-300 rounded p-2 w-full"></textarea>
         </label>
 
+        <label class="block">
+            <span class="text-gray-700">Category ID:</span>
+            <textarea name="categoryId" data-th-text="${payload?.categoryId}"
+                      class="border border-gray-300 rounded p-2 w-full"></textarea>
+        </label>
+
         <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Create</button>
     </form>
 </div>

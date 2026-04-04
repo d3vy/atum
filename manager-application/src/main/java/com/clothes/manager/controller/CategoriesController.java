@@ -3,17 +3,19 @@ package com.clothes.manager.controller;
 import com.clothes.manager.client.general.CategoriesClient;
 import com.clothes.manager.controller.payload.NewCategoryPayload;
 import com.clothes.manager.exception.error.BadRequestException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequiredArgsConstructor
 @RequestMapping("catalogue/categories")
 public class CategoriesController {
 
     private final CategoriesClient categoriesClient;
+
+    public CategoriesController(CategoriesClient categoriesClient) {
+        this.categoriesClient = categoriesClient;
+    }
 
     @GetMapping("list")
     public String getAllCategories(
@@ -38,7 +40,7 @@ public class CategoriesController {
         try {
             var categoryResponse = this.categoriesClient.createCategory(payload);
             model.addAttribute("category", categoryResponse);
-            return "redirect:/catalogue/categories/%s".formatted(categoryResponse.id());
+            return "redirect:/catalogue/categories/list";
         } catch (BadRequestException exception) {
             model.addAttribute("payload", payload);
             model.addAttribute("errors", exception.getErrors());

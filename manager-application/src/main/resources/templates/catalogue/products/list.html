@@ -7,6 +7,10 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
 </head>
 
 <body class="bg-gray-100 p-6">
@@ -26,7 +30,7 @@
 <div class="max-w-4xl mx-auto flex gap-6">
 
     <!-- CATEGORIES -->
-    <aside x-data="{ expanded: [] }"
+    <aside x-data="{ expanded: new Set() }"
            class="w-56 bg-white shadow rounded-lg p-4">
 
         <h2 class="text-lg font-semibold mb-4">Categories</h2>
@@ -36,8 +40,8 @@
                 data-th-href="@{/catalogue/products/list(productFilter=${productFilter})}"
                 class="block mb-3"
                 data-th-classappend="${categoryFilter == null}
-                    ? 'text-blue-600 font-semibold'
-                    : 'text-gray-700 hover:text-blue-600'">
+                ? 'text-blue-600 font-semibold'
+                : 'text-gray-700 hover:text-blue-600'">
             All products
         </a>
 
@@ -49,47 +53,50 @@
 
                     <!-- expand button -->
                     <button type="button"
-                            class="text-gray-400 hover:text-gray-600"
+                            x-data="{ catId: '[[${cat.id}]]' }"
+                            class="transition-transform text-gray-400 hover:text-gray-600"
                             @click="
-                                expanded.includes([[${cat.id}]])
-                                  ? expanded = expanded.filter(i => i !== [[${cat.id}]])
-                                  : expanded.push([[${cat.id}]])
-                            ">
+                                expanded.has(catId)
+                                  ? expanded.delete(catId)
+                                  : expanded.add(catId)
+                            "
+                            :class="expanded.has(catId) ? 'rotate-90' : ''">
                         ▸
                     </button>
 
                     <!-- filter link -->
                     <a
                             data-th-href="@{/catalogue/products/list(
-                                categoryFilter=${cat.id},
-                                productFilter=${productFilter}
-                            )}"
+                            categoryFilter=${cat.id},
+                            productFilter=${productFilter}
+                        )}"
                             data-th-text="${cat.title}"
                             class="block"
                             data-th-classappend="${categoryFilter == cat.id}
-                                ? 'text-blue-600 font-semibold'
-                                : 'text-gray-700 hover:text-blue-600'">
+                            ? 'text-blue-600 font-semibold'
+                            : 'text-gray-700 hover:text-blue-600'">
                     </a>
                 </div>
 
                 <!-- SUBCATEGORIES -->
                 <ul
-                        data-th-if="${cat.subcategories != null}"
-                        x-show="expanded.includes([[${cat.id}]])"
+                        x-data="{ catId: '[[${cat.id}]]' }"
+                        x-show="expanded.has(catId)"
                         x-transition
+                        x-cloak
                         class="ml-6 mt-1 pl-4 border-l border-gray-300 space-y-1">
 
                     <li data-th-each="child : ${cat.subcategories}">
                         <a
                                 data-th-href="@{/catalogue/products/list(
-                                    categoryFilter=${child.id},
-                                    productFilter=${productFilter}
-                                )}"
+                                categoryFilter=${child.id},
+                                productFilter=${productFilter}
+                            )}"
                                 data-th-text="${child.title}"
                                 class="block"
                                 data-th-classappend="${categoryFilter == child.id}
-                                    ? 'text-blue-600 font-semibold'
-                                    : 'text-gray-600 hover:text-blue-500'">
+                                ? 'text-blue-600 font-semibold'
+                                : 'text-gray-600 hover:text-blue-500'">
                         </a>
                     </li>
                 </ul>
@@ -112,11 +119,13 @@
                    name="categoryFilter"
                    data-th-value="${categoryFilter}"/>
 
-            <input type="text"
-                   name="productFilter"
-                   data-th-value="${productFilter}"
-                   placeholder="Search products..."
-                   class="flex-grow border border-gray-300 rounded p-2"/>
+            <label>
+                <input type="text"
+                       name="productFilter"
+                       data-th-value="${productFilter}"
+                       placeholder="Search products..."
+                       class="flex-grow border border-gray-300 rounded p-2"/>
+            </label>
 
             <button type="submit"
                     class="bg-blue-500 text-white px-4 py-2 rounded">

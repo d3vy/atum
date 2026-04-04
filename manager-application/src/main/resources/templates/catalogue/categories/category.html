@@ -16,8 +16,8 @@
         <p class="text-gray-700"><strong>ID:</strong> <span data-th-text="${category.id}">1</span></p>
         <p class="text-gray-700"><strong>Title:</strong> <span data-th-text="${category.title}">Electronics</span></p>
         <p class="text-gray-700"><strong>Parent ID:</strong>
-            <span data-th-if="${category.parentId != null}" data-th-text="${category.parentId}"></span>
-            <span data-th-unless="${category.parentId != null}" class="text-gray-500">No Parent</span>
+            <span data-th-if="${category.parent != null}" data-th-text="${category.parent.id}"></span>
+            <span data-th-if="${category.parent == null}" class="text-gray-500">No Parent</span>
         </p>
     </div>
     <div class="mt-4 flex space-x-2">

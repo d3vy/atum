@@ -3,7 +3,6 @@ package com.clothes.manager.client.impl;
 import com.clothes.manager.client.general.CategoriesClient;
 import com.clothes.manager.controller.payload.NewCategoryPayload;
 import com.clothes.manager.dto.Category;
-import lombok.RequiredArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
@@ -15,10 +14,13 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 
-@RequiredArgsConstructor
 public class CategoriesClientImpl implements CategoriesClient {
 
     private final RestClient restClient;
+
+    public CategoriesClientImpl(RestClient restClient) {
+        this.restClient = restClient;
+    }
 
     @Override
     public Category createCategory(NewCategoryPayload payload) {
@@ -40,6 +42,8 @@ public class CategoriesClientImpl implements CategoriesClient {
                 .body(new ParameterizedTypeReference<>() {
                 });
     }
+
+
 
     @Override
     public Category toResponse(Category category) {

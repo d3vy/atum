@@ -5,21 +5,22 @@ import com.clothes.manager.client.general.ProductClient;
 import com.clothes.manager.controller.payload.UpdateProductPayload;
 import com.clothes.manager.dto.Product;
 import com.clothes.manager.exception.error.BadRequestException;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 
 @Controller
-@RequiredArgsConstructor
 @RequestMapping("catalogue/products/{productId:\\d+}")
-@Slf4j
 public class ProductController {
 
     private final ProductClient productClient;
     private final CategoriesClient categoriesClient;
+
+    public ProductController(ProductClient productClient, CategoriesClient categoriesClient) {
+        this.productClient = productClient;
+        this.categoriesClient = categoriesClient;
+    }
 
 
     @ModelAttribute("product")

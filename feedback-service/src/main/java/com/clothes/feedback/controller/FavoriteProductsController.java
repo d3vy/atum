@@ -4,7 +4,6 @@ import com.clothes.feedback.controller.payload.NewFavoriteProductPayload;
 import com.clothes.feedback.model.FavoriteProduct;
 import com.clothes.feedback.service.general.FavoriteProductsService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +14,14 @@ import reactor.core.publisher.Mono;
 import java.util.Map;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("api/v1/favorite-products")
 public class FavoriteProductsController {
 
     private final FavoriteProductsService favoriteProductsService;
+
+    public FavoriteProductsController(FavoriteProductsService favoriteProductsService) {
+        this.favoriteProductsService = favoriteProductsService;
+    }
 
     @GetMapping
     public Flux<FavoriteProduct> findFavoriteAllFavoriteProducts(

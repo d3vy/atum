@@ -1,7 +1,6 @@
 package com.clothes.manager.exception.handling;
 
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
@@ -12,11 +11,14 @@ import java.util.Locale;
 import java.util.NoSuchElementException;
 
 
-@RequiredArgsConstructor
 @ControllerAdvice
 public class GlobalControllerAdvice {
 
     private final MessageSource messageSource;
+
+    public GlobalControllerAdvice(MessageSource messageSource) {
+        this.messageSource = messageSource;
+    }
 
 
     @ExceptionHandler(NoSuchElementException.class)

@@ -3,16 +3,20 @@ package com.clothes.manager.client.impl;
 import com.clothes.manager.client.general.CategoryClient;
 import com.clothes.manager.controller.payload.UpdateCategoryPayload;
 import com.clothes.manager.dto.Category;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 
-@Slf4j
-@RequiredArgsConstructor
 public class CategoryClientImpl implements CategoryClient {
 
+    private static final Logger log = LoggerFactory.getLogger(CategoryClientImpl.class);
+
     private final RestClient restClient;
+
+    public CategoryClientImpl(RestClient restClient) {
+        this.restClient = restClient;
+    }
 
     @Override
     public Category findCategoryById(Integer categoryId) {
@@ -25,13 +29,13 @@ public class CategoryClientImpl implements CategoryClient {
     }
 
     @Override
-    public void updateCategory(Integer categoryId, String title) {
+    public void updateCategory(Integer categoryId, String title, Integer parentId) {
         log.info("Update category with id {} with title {}", categoryId, title);
         this.restClient
                 .patch()
                 .uri("/api/v1/catalogue/categories/{categoryId}", categoryId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(new UpdateCategoryPayload(title, categoryId))
+                .body(new UpdateCategoryPayload(title, parentId))
                 .retrieve()
                 .toBodilessEntity();
     }

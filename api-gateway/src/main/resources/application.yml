@@ -1,0 +1,11 @@
+server:
+  port: 8086
+  forward-headers-strategy: framework
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: catalogue-service-route
+          uri: http://172.17.0.1:8081
+          predicates:
+            - Host=catalogue.api.atum.com

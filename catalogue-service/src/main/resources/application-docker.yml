@@ -35,7 +35,7 @@ spring:
           keycloak:
             authorizationGrantType: client_credentials
             client-id: catalogue-service-metrics-client
-            client-secret: 8BNBdbMHXrCzMVQ41kOAbAM23JhnlPjv
+            client-secret: ${CATALOGUE_SERVICE_CLIENT_SECRET}
             scope:
               - metrics_server
 
@@ -46,7 +46,7 @@ spring:
   datasource:
     url: jdbc:postgresql://catalogue-db:5432/products_catalogue_database
     username: postgres
-    password: "!rT8v^Q2m#L5z@J9p*X3w&hF7"
+    password: ${POSTGRES_PASSWORD}
 
   flyway:
     enabled: true

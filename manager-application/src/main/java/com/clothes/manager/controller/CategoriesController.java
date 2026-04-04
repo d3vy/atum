@@ -24,11 +24,13 @@ public class CategoriesController {
     ) {
         model.addAttribute("categories", this.categoriesClient.getAllCategories(filter));
         model.addAttribute("filter", filter);
+        model.addAttribute("activeNav", "categories");
         return "catalogue/categories/list";
     }
 
     @GetMapping("create_new_category")
-    public String getNewCategoryPage() {
+    public String getNewCategoryPage(Model model) {
+        model.addAttribute("activeNav", "categories");
         return "catalogue/categories/create_new_category";
     }
 
@@ -44,6 +46,7 @@ public class CategoriesController {
         } catch (BadRequestException exception) {
             model.addAttribute("payload", payload);
             model.addAttribute("errors", exception.getErrors());
+            model.addAttribute("activeNav", "categories");
             return "catalogue/categories/create_new_category";
         }
     }

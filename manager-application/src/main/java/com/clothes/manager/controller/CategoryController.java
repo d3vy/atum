@@ -24,12 +24,14 @@ public class CategoryController {
     }
 
     @GetMapping
-    public String getCategoryPage() {
+    public String getCategoryPage(Model model) {
+        model.addAttribute("activeNav", "categories");
         return "catalogue/categories/category";
     }
 
     @GetMapping("edit_category")
-    public String getCategoryEditPage() {
+    public String getCategoryEditPage(Model model) {
+        model.addAttribute("activeNav", "categories");
         return "catalogue/categories/edit_category";
     }
 

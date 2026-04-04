@@ -1,60 +1,100 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${product.title} + ' – Atum'">Product Title – Atum</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title th:text="${product.title} + ' – Atum'">Product – Atum</title>
 </head>
-<body class="bg-gray-100 p-6">
-<div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
-    <a th:href="@{/customer/products/list}" class="text-blue-500 hover:underline">&larr; Back to products</a>
+<body>
+<div th:fragment="main" class="space-y-12">
+    <div>
+        <a th:href="@{/customer/products/list}"
+           class="inline-flex items-center gap-2 text-sm font-medium text-violet-300/90 transition hover:text-violet-200">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+            Back to catalog
+        </a>
+        <h1 th:text="${product.title}" class="mt-6 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Product</h1>
+        <p th:text="${product.description}" class="mt-4 max-w-3xl text-lg leading-relaxed text-stone-400">Description</p>
 
-    <h1 th:text="${product.title}" class="text-2xl font-bold mt-4 mb-2">Product Title</h1>
-    <p th:text="${product.description}" class="text-gray-700">Product description</p>
-
-    <div class="mt-4">
-        <form method="post"
-              th:action="@{/customer/products/{productId}/add-to-favorites(productId=${product.id})}"
-              th:if="${!inFavorites}">
-            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Add to favorites</button>
-        </form>
-
-        <form method="post"
-              th:action="@{/customer/products/{productId}/remove-from-favorites(productId=${product.id})}"
-              th:if="${inFavorites}">
-            <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded">Remove from favorites</button>
-        </form>
-    </div>
-
-    <h2 class="text-xl font-semibold mt-6">Reviews</h2>
-    <div th:if="${errors}" class="bg-red-100 p-4 rounded mt-2">
-        <h1 class="text-red-600 font-bold">There are some errors</h1>
-        <ul class="list-disc pl-6">
-            <li th:each="error : ${errors}" th:text="${error}" class="text-red-500"></li>
-        </ul>
-    </div>
-
-    <form method="post" class="mt-4 bg-gray-50 p-4 rounded shadow"
-          th:action="@{/customer/products/{productId}/create-review(productId=${product.id})}">
-        <div class="flex space-x-2">
-            <label><input type="radio" name="rating" value="1">1</label>
-            <label><input type="radio" name="rating" value="2">2</label>
-            <label><input type="radio" name="rating" value="3">3</label>
-            <label><input type="radio" name="rating" value="4">4</label>
-            <label><input type="radio" name="rating" value="5">5</label>
+        <div class="mt-8 flex flex-wrap gap-3">
+            <form method="post" th:action="@{/customer/products/{productId}/add-to-favorites(productId=${product.id})}" th:if="${!inFavorites}">
+                <button type="submit"
+                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50">
+                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    Add to favorites
+                </button>
+            </form>
+            <form method="post" th:action="@{/customer/products/{productId}/remove-from-favorites(productId=${product.id})}" th:if="${inFavorites}">
+                <button type="submit"
+                        class="inline-flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-6 py-3 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/20 focus:outline-none focus:ring-2 focus:ring-rose-400/40">
+                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    Remove from favorites
+                </button>
+            </form>
         </div>
-        <label class="block mt-2">
-            Review:
-            <textarea name="review" th:text="${payload?.review}" class="w-full p-2 border rounded"></textarea>
-        </label>
-        <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded mt-2">Submit review</button>
-    </form>
-
-    <div th:each="review : ${reviews}" class="mt-4 p-4 bg-gray-50 border rounded shadow">
-        <h3 th:text="${review.rating}" class="text-lg font-semibold">Rating</h3>
-        <p th:text="${review.review}" class="text-gray-700">Review text</p>
     </div>
+
+    <section class="space-y-6">
+        <div class="flex items-end justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+                <p class="text-sm font-medium uppercase tracking-[0.2em] text-stone-500">Community</p>
+                <h2 class="font-display text-2xl font-semibold text-white">Reviews</h2>
+            </div>
+        </div>
+
+        <div th:if="${errors}" class="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-5 py-4">
+            <p class="font-semibold text-rose-200">Please fix the following</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-rose-200/90">
+                <li th:each="error : ${errors}" th:text="${error}"></li>
+            </ul>
+        </div>
+
+        <form method="post" class="space-y-5 rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-card backdrop-blur"
+              th:action="@{/customer/products/{productId}/create-review(productId=${product.id})}">
+            <fieldset>
+                <legend class="text-sm font-medium text-stone-300">Rating</legend>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <label class="cursor-pointer"><input type="radio" name="rating" value="1" class="peer sr-only"><span class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-stone-400 transition peer-checked:border-violet-500/50 peer-checked:bg-violet-500/20 peer-checked:text-violet-200 hover:bg-white/10">1</span></label>
+                    <label class="cursor-pointer"><input type="radio" name="rating" value="2" class="peer sr-only"><span class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-stone-400 transition peer-checked:border-violet-500/50 peer-checked:bg-violet-500/20 peer-checked:text-violet-200 hover:bg-white/10">2</span></label>
+                    <label class="cursor-pointer"><input type="radio" name="rating" value="3" class="peer sr-only"><span class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-stone-400 transition peer-checked:border-violet-500/50 peer-checked:bg-violet-500/20 peer-checked:text-violet-200 hover:bg-white/10">3</span></label>
+                    <label class="cursor-pointer"><input type="radio" name="rating" value="4" class="peer sr-only"><span class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-stone-400 transition peer-checked:border-violet-500/50 peer-checked:bg-violet-500/20 peer-checked:text-violet-200 hover:bg-white/10">4</span></label>
+                    <label class="cursor-pointer"><input type="radio" name="rating" value="5" class="peer sr-only"><span class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-stone-400 transition peer-checked:border-violet-500/50 peer-checked:bg-violet-500/20 peer-checked:text-violet-200 hover:bg-white/10">5</span></label>
+                </div>
+            </fieldset>
+            <div>
+                <label for="review-text" class="text-sm font-medium text-stone-300">Your review</label>
+                <textarea id="review-text" name="review" rows="4" th:text="${payload?.review}"
+                          class="mt-2 w-full resize-y rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 text-stone-100 placeholder:text-stone-500 focus:border-violet-500/40 focus:outline-none focus:ring-2 focus:ring-violet-500/25"
+                          placeholder="Share your experience…"></textarea>
+            </div>
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+                Submit review
+            </button>
+        </form>
+
+        <div th:if="${reviews == null or #lists.isEmpty(reviews)}" class="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-12 text-center text-stone-500">
+            No reviews yet. Be the first to share your thoughts.
+        </div>
+
+        <ul class="space-y-4" th:unless="${reviews == null or #lists.isEmpty(reviews)}">
+            <li th:each="review : ${reviews}"
+                class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-card">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex gap-0.5">
+                        <span th:each="i : ${#numbers.sequence(1, 5)}" class="text-lg"
+                              th:classappend="${review.rating != null and review.rating >= i} ? ' text-amber-400' : ' text-stone-600'">★</span>
+                    </div>
+                    <span class="text-sm text-stone-500" th:text="|${review.rating} of 5|">5 of 5</span>
+                </div>
+                <p th:text="${review.review}" class="mt-3 text-stone-300 leading-relaxed">Review text</p>
+            </li>
+        </ul>
+    </section>
 </div>
 </body>
 </html>

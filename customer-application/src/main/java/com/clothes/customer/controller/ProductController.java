@@ -53,6 +53,7 @@ public class ProductController {
     @GetMapping
     public Mono<String> getProductPage(Model model,
                                        @ModelAttribute("product") Mono<Product> productMono) {
+        model.addAttribute("activeNav", "catalog");
         return productMono.flatMap(product ->
                 this.favoriteProductsClient.findFavoriteProductByProductId(product.id())
                         .map(fav -> true)

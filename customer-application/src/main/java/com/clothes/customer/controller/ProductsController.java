@@ -28,6 +28,7 @@ public class ProductsController {
             @RequestParam(value = "filter", required = false) String filter
     ) {
         model.addAttribute("filter", filter);
+        model.addAttribute("activeNav", "catalog");
         return this.productClient
                 .findAllProducts(filter)
                 .collectList()
@@ -42,6 +43,7 @@ public class ProductsController {
             @RequestParam(value = "filter", required = false) String filter
     ) {
         model.addAttribute("filter", filter);
+        model.addAttribute("activeNav", "favorites");
         return this.favoriteProductsClient
                 .findAllFavoriteProducts()
                 .map(FavoriteProduct::productId)

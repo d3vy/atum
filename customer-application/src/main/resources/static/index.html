@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'system-ui', 'sans-serif'],
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        ink: { 950: '#0c0a09', 900: '#1c1917' },
+                    },
+                    boxShadow: {
+                        glow: '0 0 60px -15px rgba(167, 139, 250, 0.35)',
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-ink-950 text-stone-200 antialiased">
+<div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute left-1/2 top-0 h-[420px] w-[880px] -translate-x-1/2 rounded-full bg-gradient-to-b from-violet-600/30 via-fuchsia-600/10 to-transparent blur-3xl"></div>
+</div>
+<div class="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center px-6 py-16 text-center">
+    <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 font-display text-2xl font-semibold text-white shadow-glow">A</span>
+    <h1 class="mt-8 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Atum</h1>
+    <p class="mt-4 text-lg text-stone-400">Curated style. Open the catalog to explore.</p>
+    <a href="/customer/products/list"
+       class="mt-10 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-10 py-4 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500">
+        Enter catalog
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+        </svg>
+    </a>
+</div>
+</body>
+</html>

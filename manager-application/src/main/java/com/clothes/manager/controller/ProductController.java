@@ -30,19 +30,22 @@ public class ProductController {
 
 
     @GetMapping
-    public String getProduct() {
+    public String getProduct(Model model) {
+        model.addAttribute("activeNav", "products");
         return "catalogue/products/product";
     }
 
 
     @GetMapping("edit_product")
-    public String getProductEditPage() {
+    public String getProductEditPage(Model model) {
+        model.addAttribute("activeNav", "products");
         return "catalogue/products/edit_product";
     }
 
     @GetMapping("assign_product_to_category")
     public String assignProductToCategory(Model model) {
         model.addAttribute("categories", this.categoriesClient.getAllCategories(""));
+        model.addAttribute("activeNav", "products");
         return "catalogue/products/assign_product_to_category";
     }
 
@@ -58,6 +61,7 @@ public class ProductController {
         } catch (BadRequestException exception) {
             model.addAttribute("payload", payload);
             model.addAttribute("errors", exception.getErrors());
+            model.addAttribute("activeNav", "products");
             return "catalogue/products/edit_product";
         }
     }
@@ -81,6 +85,7 @@ public class ProductController {
             return "redirect:/catalogue/products/%d".formatted(product.id());
         } catch (BadRequestException e) {
             model.addAttribute("error", "Не удалось назначить категорию: " + e.getMessage());
+            model.addAttribute("activeNav", "products");
             return "catalogue/products/edit_product";
         }
 

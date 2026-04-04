@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Not found – Atum</title>
+</head>
+<body>
+<div th:fragment="main" class="py-16 text-center">
+    <p class="font-display text-8xl font-bold text-white/90">404</p>
+    <h1 class="mt-4 font-display text-2xl text-stone-200">This page slipped through the rack</h1>
+    <p class="mx-auto mt-3 max-w-md text-stone-500" th:text="${error}">Error detail</p>
+    <a th:href="@{/customer/products/list}"
+       class="mt-10 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500">
+        Back to catalog
+    </a>
+</div>
+</body>
+</html>

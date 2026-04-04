@@ -1,167 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Product List – ATUM</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-
-    <style>
-        [x-cloak] { display: none !important; }
-    </style>
+    <title>Products – Atum Catalogue</title>
 </head>
-
-<body class="bg-gray-100 p-6">
-
-<header class="bg-white shadow p-4 mb-6">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-        <h1 class="text-xl font-bold text-gray-800">ATUM Catalogue</h1>
-        <nav class="space-x-6">
-            <a data-th-href="@{/catalogue/categories/list}"
-               class="text-gray-700 hover:text-blue-600">Categories</a>
-            <a data-th-href="@{/catalogue/products/create_new_product}"
-               class="text-blue-500 hover:underline">+ Create Product</a>
-        </nav>
-    </div>
-</header>
-
-<div class="max-w-4xl mx-auto flex gap-6">
-
-    <!-- CATEGORIES -->
+<body>
+<div th:fragment="main" class="flex flex-col gap-8 lg:flex-row lg:items-start">
     <aside x-data="{ expanded: new Set() }"
-           class="w-56 bg-white shadow rounded-lg p-4">
-
-        <h2 class="text-lg font-semibold mb-4">Categories</h2>
-
-        <!-- RESET CATEGORY -->
-        <a
-                data-th-href="@{/catalogue/products/list(productFilter=${productFilter})}"
-                class="block mb-3"
-                data-th-classappend="${categoryFilter == null}
-                ? 'text-blue-600 font-semibold'
-                : 'text-gray-700 hover:text-blue-600'">
+           class="w-full shrink-0 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-card backdrop-blur lg:w-64">
+        <h2 class="font-display text-lg font-semibold text-white">Categories</h2>
+        <a data-th-href="@{/catalogue/products/list(productFilter=${productFilter})}"
+           class="mt-4 block text-sm font-medium transition"
+           data-th-classappend="${categoryFilter == null}
+                ? 'text-violet-300'
+                : 'text-stone-400 hover:text-stone-200'">
             All products
         </a>
-
-        <ul class="space-y-2">
+        <ul class="mt-3 space-y-1">
             <li data-th-each="cat : ${categories}">
-
-                <!-- MAIN CATEGORY -->
-                <div class="flex items-center gap-2">
-
-                    <!-- expand button -->
+                <div class="flex items-center gap-1">
                     <button type="button"
                             x-data="{ catId: '[[${cat.id}]]' }"
-                            class="transition-transform text-gray-400 hover:text-gray-600"
-                            @click="
-                                expanded.has(catId)
-                                  ? expanded.delete(catId)
-                                  : expanded.add(catId)
-                            "
-                            :class="expanded.has(catId) ? 'rotate-90' : ''">
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-stone-500 transition hover:bg-white/10 hover:text-violet-300"
+                            @click="expanded.has(catId) ? expanded.delete(catId) : expanded.add(catId)"
+                            :class="expanded.has(catId) ? 'rotate-90 text-violet-400' : ''"
+                            aria-label="Toggle subcategories">
                         ▸
                     </button>
-
-                    <!-- filter link -->
-                    <a
-                            data-th-href="@{/catalogue/products/list(
-                            categoryFilter=${cat.id},
-                            productFilter=${productFilter}
-                        )}"
-                            data-th-text="${cat.title}"
-                            class="block"
-                            data-th-classappend="${categoryFilter == cat.id}
-                            ? 'text-blue-600 font-semibold'
-                            : 'text-gray-700 hover:text-blue-600'">
+                    <a data-th-href="@{/catalogue/products/list(categoryFilter=${cat.id},productFilter=${productFilter})}"
+                       data-th-text="${cat.title}"
+                       class="min-w-0 flex-1 truncate text-sm transition"
+                       data-th-classappend="${categoryFilter == cat.id}
+                            ? 'font-semibold text-violet-300'
+                            : 'text-stone-400 hover:text-stone-200'">
                     </a>
                 </div>
-
-                <!-- SUBCATEGORIES -->
-                <ul
-                        x-data="{ catId: '[[${cat.id}]]' }"
-                        x-show="expanded.has(catId)"
-                        x-transition
-                        x-cloak
-                        class="ml-6 mt-1 pl-4 border-l border-gray-300 space-y-1">
-
+                <ul x-data="{ catId: '[[${cat.id}]]' }"
+                    x-show="expanded.has(catId)"
+                    x-transition
+                    x-cloak
+                    class="ml-7 mt-1 space-y-1 border-l border-white/10 pl-3">
                     <li data-th-each="child : ${cat.subcategories}">
-                        <a
-                                data-th-href="@{/catalogue/products/list(
-                                categoryFilter=${child.id},
-                                productFilter=${productFilter}
-                            )}"
-                                data-th-text="${child.title}"
-                                class="block"
-                                data-th-classappend="${categoryFilter == child.id}
-                                ? 'text-blue-600 font-semibold'
-                                : 'text-gray-600 hover:text-blue-500'">
+                        <a data-th-href="@{/catalogue/products/list(categoryFilter=${child.id},productFilter=${productFilter})}"
+                           data-th-text="${child.title}"
+                           class="block truncate text-sm transition"
+                           data-th-classappend="${categoryFilter == child.id}
+                                ? 'font-semibold text-violet-300'
+                                : 'text-stone-500 hover:text-stone-300'">
                         </a>
                     </li>
                 </ul>
-
             </li>
         </ul>
     </aside>
 
-    <!-- PRODUCTS -->
-    <div class="flex-1 bg-white shadow-lg rounded-lg p-6">
+    <div class="min-w-0 flex-1 space-y-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-card backdrop-blur">
+        <div>
+            <p class="text-sm font-medium uppercase tracking-[0.2em] text-violet-400/90">Inventory</p>
+            <h1 class="mt-1 font-display text-3xl font-semibold text-white sm:text-4xl">Product list</h1>
+        </div>
 
-        <h1 class="text-2xl font-bold mb-6">Product List</h1>
-
-        <!-- SEARCH -->
-        <form method="get"
-              data-th-action="@{/catalogue/products/list}"
-              class="mb-4 flex gap-2">
-
-            <input type="hidden"
-                   name="categoryFilter"
-                   data-th-value="${categoryFilter}"/>
-
-            <label>
-                <input type="text"
-                       name="productFilter"
-                       data-th-value="${productFilter}"
-                       placeholder="Search products..."
-                       class="flex-grow border border-gray-300 rounded p-2"/>
+        <form method="get" data-th-action="@{/catalogue/products/list}" class="flex flex-col gap-3 sm:flex-row">
+            <input type="hidden" name="categoryFilter" data-th-value="${categoryFilter}"/>
+            <label class="relative flex-1">
+                <span class="sr-only">Search products</span>
+                <input type="search" name="productFilter" data-th-value="${productFilter}"
+                       placeholder="Search products…"
+                       class="w-full rounded-xl border border-white/10 bg-ink-900/80 py-3 pl-4 pr-4 text-stone-100 placeholder:text-stone-500 focus:border-violet-500/40 focus:outline-none focus:ring-2 focus:ring-violet-500/25">
             </label>
-
             <button type="submit"
-                    class="bg-blue-500 text-white px-4 py-2 rounded">
+                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500">
                 Search
             </button>
         </form>
 
-        <!-- TABLE -->
-        <table class="w-full border border-gray-300 border-collapse">
-            <thead>
-            <tr class="bg-gray-200">
-                <th class="border px-4 py-2 w-16">#</th>
-                <th class="border px-4 py-2 text-left">Product</th>
-            </tr>
-            </thead>
-
-            <tbody>
-            <tr data-th-each="product : ${products}"
-                class="odd:bg-white even:bg-gray-100">
-
-                <td data-th-text="${product.id}"
-                    class="border px-4 py-2 text-center"></td>
-
-                <td class="border px-4 py-2">
-                    <a
-                            data-th-href="@{/catalogue/products/{id}(id=${product.id})}"
-                            data-th-text="${product.title}"
-                            class="text-blue-600 hover:underline">
-                    </a>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-
+        <div class="overflow-hidden rounded-xl border border-white/10">
+            <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                <tr class="border-b border-white/10 bg-white/[0.06]">
+                    <th class="px-4 py-3 font-medium text-stone-400 w-20">#</th>
+                    <th class="px-4 py-3 font-medium text-stone-400">Product</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-th-each="product : ${products}" class="border-b border-white/5 transition hover:bg-white/[0.04]">
+                    <td data-th-text="${product.id}" class="px-4 py-3 text-center text-stone-500 tabular-nums"></td>
+                    <td class="px-4 py-3">
+                        <a data-th-href="@{/catalogue/products/{id}(id=${product.id})}"
+                           data-th-text="${product.title}"
+                           class="font-medium text-violet-300 transition hover:text-violet-200">
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
-
 </body>
 </html>

@@ -57,12 +57,14 @@ public class ProductsController {
         model.addAttribute("categories", categories);
         model.addAttribute("productFilter", productFilter);
         model.addAttribute("categoryFilter", categoryFilter);
+        model.addAttribute("activeNav", "products");
 
         return "catalogue/products/list";
     }
 
     @GetMapping("create_new_product")
-    public String getNewProductPage() {
+    public String getNewProductPage(Model model) {
+        model.addAttribute("activeNav", "products");
         return "catalogue/products/create_new_product";
     }
 
@@ -76,6 +78,7 @@ public class ProductsController {
         if (result.hasErrors()) {
             model.addAttribute("categories", categoriesClient.getAllCategories(""));
             model.addAttribute("payload", payload);
+            model.addAttribute("activeNav", "products");
             return "catalogue/products/create_new_product";
         }
 
@@ -87,6 +90,7 @@ public class ProductsController {
                 model.addAttribute("categories", this.categoriesClient.getAllCategories(""));
                 model.addAttribute("payload", payload);
                 model.addAttribute("errors", List.of("Category is required"));
+                model.addAttribute("activeNav", "products");
                 return "catalogue/products/create_new_product";
             }
 
@@ -102,6 +106,7 @@ public class ProductsController {
             model.addAttribute("categories", this.categoriesClient.getAllCategories(""));
             model.addAttribute("payload", payload);
             model.addAttribute("errors", exception.getErrors());
+            model.addAttribute("activeNav", "products");
             return "catalogue/products/create_new_product";
         }
     }

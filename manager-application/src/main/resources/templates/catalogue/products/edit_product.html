@@ -1,40 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Product &laquo;[[${product.title}]]&raquo; &ndash; Clothing Store</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title th:text="'Edit · ' + ${product.title} + ' – Atum'">Edit product – Atum</title>
 </head>
-<body class="bg-gray-100 p-6">
-<div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
-    <a data-th-href="@{/catalogue/products/{productId}(productId=${product.id})}" class="text-blue-500 hover:underline">&larr;
-        Product</a>
-    <h1 class="text-2xl font-bold mt-4 mb-6">Edit Product &laquo;[[${product.title}]]&raquo;</h1>
+<body>
+<div th:fragment="main" class="mx-auto max-w-2xl space-y-8">
+    <a data-th-href="@{/catalogue/products/{productId}(productId=${product.id})}"
+       class="inline-flex items-center gap-2 text-sm font-medium text-violet-300/90 transition hover:text-violet-200">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+        </svg>
+        Back to product
+    </a>
 
-    <div data-th-if="${errors}" class="mb-4 p-4 bg-red-100 border border-red-300 rounded">
-        <h2 class="text-red-600 font-semibold">There are some errors</h2>
-        <ul class="list-disc list-inside text-red-500">
-            <li data-th-each="error: ${errors}" data-th-text="${error}"></li>
-        </ul>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-8 shadow-card backdrop-blur">
+        <p class="text-sm font-medium uppercase tracking-[0.2em] text-violet-400/90">Edit</p>
+        <h1 class="mt-2 font-display text-3xl font-semibold text-white" data-th-text="'Edit · ' + ${product.title}">Edit product</h1>
+
+        <div data-th-if="${errors}" class="mt-6 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3">
+            <p class="font-semibold text-rose-200">Please fix the following</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-rose-200/90">
+                <li data-th-each="error : ${errors}" data-th-text="${error}"></li>
+            </ul>
+        </div>
+
+        <form method="post" data-th-action="@{/catalogue/products/{productId}/edit_product(productId=${product.id})}"
+              class="mt-8 space-y-5">
+            <div>
+                <label for="edit-title" class="block text-sm font-medium text-stone-300">Title</label>
+                <input id="edit-title" type="text" name="title"
+                       data-th-value="${payload != null ? payload.title : product.title}"
+                       class="mt-2 w-full rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 text-stone-100 focus:border-violet-500/40 focus:outline-none focus:ring-2 focus:ring-violet-500/25">
+            </div>
+            <div>
+                <label for="edit-description" class="block text-sm font-medium text-stone-300">Description</label>
+                <textarea id="edit-description" name="description" rows="4"
+                          data-th-text="${payload != null ? payload.description : product.description}"
+                          class="mt-2 w-full resize-y rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 text-stone-100 focus:border-violet-500/40 focus:outline-none focus:ring-2 focus:ring-violet-500/25"></textarea>
+            </div>
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500">
+                Save changes
+            </button>
+        </form>
     </div>
-
-    <form method="post" data-th-action="@{/catalogue/products/{productId}/edit_product(productId=${product.id})}"
-          class="space-y-4">
-        <label class="block">
-            <span class="text-gray-700">Title:</span>
-            <input type="text" name="title" data-th-value="${payload != null ? payload.title : product.title}"
-                   class="border border-gray-300 rounded p-2 w-full">
-        </label>
-
-        <label class="block">
-            <span class="text-gray-700">Description:</span>
-            <textarea name="description" data-th-text="${payload != null ? payload.description : product.description}"
-                      class="border border-gray-300 rounded p-2 w-full"></textarea>
-        </label>
-
-        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Edit</button>
-    </form>
 </div>
 </body>
 </html>

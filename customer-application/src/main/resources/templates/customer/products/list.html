@@ -1,32 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Products &ndash; Atum</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Catalog – Atum</title>
 </head>
-<body class="bg-gray-100 p-6">
-<div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
-    <a data-th-href="@{/customer/products/favorites}" class="text-blue-500 hover:underline">&larr; Go to favorites</a>
-    <h1 class="text-2xl font-bold mt-4 mb-6">Our Products</h1>
+<body>
+<div th:fragment="main" class="space-y-10">
+    <div class="space-y-3">
+        <p class="text-sm font-medium uppercase tracking-[0.2em] text-violet-400/90">Browse</p>
+        <h1 class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Catalog</h1>
+        <p class="max-w-2xl text-lg text-stone-400">Discover pieces that match your mood. Search by name or browse the full lineup.</p>
+    </div>
 
-    <form class="mb-4 flex space-x-2">
-        <label>
-            <input type="text" name="filter" data-th-value="${filter}"
-                   class="border border-gray-300 rounded p-2 w-full" placeholder="Search products...">
-        </label>
-        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Search</button>
+    <form class="flex flex-col gap-3 sm:flex-row sm:items-center" method="get" data-th-action="@{/customer/products/list}">
+        <div class="relative flex-1">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-stone-500">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+                </svg>
+            </span>
+            <label class="sr-only" for="product-filter">Search products</label>
+            <input id="product-filter" type="search" name="filter" data-th-value="${filter}"
+                   class="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-stone-100 placeholder:text-stone-500 shadow-card backdrop-blur transition focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+                   placeholder="Search by title…" autocomplete="off">
+        </div>
+        <button type="submit"
+                class="inline-flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50">
+            Search
+        </button>
     </form>
 
-    <ul class="space-y-4">
-        <li data-th-each="product : ${products}" class="p-4 bg-gray-50 rounded border border-gray-300">
-            <strong>
-                <a data-th-text="${product.title}"
-                   data-th-href="@{/customer/products/{productId}(productId=${product.id})}"
-                   class="text-lg text-blue-500 hover:underline"></a>
-            </strong>
-            <p data-th-text="${product.description}" class="text-gray-700"></p>
+    <div data-th-if="${products == null or #lists.isEmpty(products)}"
+         class="rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-8 py-16 text-center">
+        <p class="font-display text-xl text-stone-300">Nothing matches yet</p>
+        <p class="mt-2 text-stone-500">Try another search or clear the filter.</p>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2" data-th-unless="${products == null or #lists.isEmpty(products)}">
+        <li data-th-each="product : ${products}"
+            class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-card transition hover:border-violet-500/30 hover:bg-white/[0.07]">
+            <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-violet-500/10 blur-2xl transition group-hover:bg-violet-500/20"></div>
+            <a data-th-href="@{/customer/products/{productId}(productId=${product.id})}"
+               data-th-text="${product.title}"
+               class="relative font-display text-xl font-semibold text-white transition group-hover:text-violet-200"></a>
+            <p data-th-text="${product.description}" class="relative mt-3 line-clamp-3 text-sm leading-relaxed text-stone-400"></p>
+            <span class="relative mt-5 inline-flex items-center gap-1 text-sm font-medium text-violet-300 opacity-0 transition group-hover:opacity-100">
+                View details
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                </svg>
+            </span>
         </li>
     </ul>
 </div>

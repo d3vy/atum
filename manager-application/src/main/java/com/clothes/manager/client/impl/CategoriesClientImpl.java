@@ -50,7 +50,7 @@ public class CategoriesClientImpl implements CategoriesClient {
         return new Category(
                 category.id(),
                 category.title(),
-                category.parent(),
+                category.parentId(),
                 category.subcategories().stream()
                         .map(this::toResponse)
                         .collect(Collectors.toList())
@@ -63,17 +63,17 @@ public class CategoriesClientImpl implements CategoriesClient {
 
         Map<Integer, Category> idToCategory = new HashMap<>();
         for (Category cat : flatCategories) {
-            idToCategory.put(cat.id(), new Category(cat.id(), cat.title(), cat.subcategories().getLast(), new ArrayList<>()));
+            idToCategory.put(cat.id(), new Category(cat.id(), cat.title(), cat.parentId(), new ArrayList<>()));
         }
 
         List<Category> rootCategories = new ArrayList<>();
         for (Category cat : flatCategories) {
             Category current = idToCategory.get(cat.id());
 
-            if (cat.parent() == null) {
+            if (cat.parentId() == null) {
                 rootCategories.add(current);
             } else {
-                Category parent = idToCategory.get(cat.parent().id());
+                Category parent = idToCategory.get(cat.parentId());
                 if (parent != null) {
                     parent.subcategories().add(current);
                 }

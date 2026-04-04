@@ -46,7 +46,7 @@ public class ProductsController {
             @RequestParam(value = "productFilter", required = false) String productFilter,
             @RequestParam(value = "categoryFilter", required = false) Integer categoryFilter) {
         List<Category> categories = this.categoriesClient.getAllCategories("").stream()
-                .filter(c -> c.parent() == null)
+                .filter(c -> c.parentId() == null)
                 .collect(Collectors.toList());
         List<Product> products;
         if (categoryFilter != null) {

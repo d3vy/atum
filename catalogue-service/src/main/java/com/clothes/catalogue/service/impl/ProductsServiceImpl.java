@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 
@@ -46,11 +47,12 @@ public class ProductsServiceImpl implements ProductsService {
                     productRepository.findFiltered(titleFilter, null);
         }
 
-        List<Integer> categoryIds = this.
-                categoryService.getCategoryAndChildrenIds(categoryFilter);
+        List<Integer> categoryIds = this.categoryService.getCategoryAndChildrenIds(categoryFilter);
+        if (categoryIds.isEmpty()) {
+            return Collections.emptyList();
+        }
 
-        return this.
-                productRepository.findFilteredByCategories(titleFilter, categoryIds);
+        return this.productRepository.findFilteredByCategories(titleFilter, categoryIds);
     }
 
 

@@ -28,8 +28,8 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <dt class="text-stone-500">Parent</dt>
-                <dd data-th-if="${category.parent != null}" data-th-text="${category.parent.id}" class="font-mono text-stone-800"></dd>
-                <dd data-th-if="${category.parent == null}" class="text-stone-500">None</dd>
+                <dd data-th-if="${category.parentId != null}" data-th-text="${category.parentId}" class="font-mono text-stone-800"></dd>
+                <dd data-th-if="${category.parentId == null}" class="text-stone-500">None</dd>
             </div>
         </dl>
 

@@ -92,8 +92,9 @@
             <button type="button"
                     th:if="${not #lists.isEmpty(cat.subcategories)}"
                     class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-stone-400 transition hover:bg-stone-100 hover:text-teal-800"
-                    @click.stop="toggle([[${cat.id}]])"
-                    :class="expandedIds.includes([[${cat.id}]]) ? 'rotate-90 text-teal-800' : ''"
+                    th:attr="data-cat-id=${cat.id}"
+                    x-on:click.stop="toggle(Number($event.currentTarget.dataset.catId))"
+                    :class="expandedIds.includes(Number($event.currentTarget.dataset.catId)) ? 'rotate-90 text-teal-800' : ''"
                     aria-label="Toggle subcategories">
                 ▸
             </button>
@@ -107,7 +108,8 @@
             </a>
         </div>
         <ul th:if="${not #lists.isEmpty(cat.subcategories)}"
-            th:attr="x-show=|expandedIds.includes(${cat.id})|"
+            th:attr="data-cat-id=${cat.id}"
+            x-show="expandedIds.includes(Number($el.dataset.catId))"
             x-cloak
             class="ml-7 mt-1 space-y-1 border-l border-stone-200 pl-3">
             <th:block th:each="child : ${cat.subcategories}">

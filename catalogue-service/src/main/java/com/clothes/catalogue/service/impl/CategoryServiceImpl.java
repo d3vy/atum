@@ -7,15 +7,20 @@ import com.clothes.catalogue.service.general.CategoriesService;
 import com.clothes.catalogue.service.general.CategoryService;
 import com.clothes.catalogue.service.payload.CategoryResponse;
 import jakarta.persistence.EntityNotFoundException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
 @Transactional
 public class CategoryServiceImpl implements CategoryService {
+
+    private static final Logger log = LoggerFactory.getLogger(CategoryServiceImpl.class);
 
     private final CategoryRepository categoryRepository;
     private final CategoriesService categoriesService;
@@ -27,13 +32,16 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public List<Integer> getCategoryAndChildrenIds(Integer categoryId) {
-        Category root = this.
-                categoryRepository.findById(categoryId)
-                .orElseThrow();
-
-        List<Integer> result = new ArrayList<>();
-        collectIds(root, result);
-        return result;
+        return this.categoryRepository.findById(categoryId)
+                .map(root -> {
+                    List<Integer> result = new ArrayList<>();
+                    collectIds(root, result);
+                    return result;
+                })
+                .orElseGet(() -> {
+                    log.warn("No category with id {}, product filter will match nothing", categoryId);
+                    return Collections.emptyList();
+                });
     }
 
     private void collectIds(Category category, List<Integer> ids) {

@@ -1,11 +1,10 @@
 package com.clothes.manager.controller;
 
 import com.clothes.manager.client.general.CategoriesClient;
-import com.clothes.manager.client.general.CategoryClient;
+import com.clothes.manager.client.general.ProductClient;
 import com.clothes.manager.client.general.ProductsClient;
 import com.clothes.manager.controller.extraFunctions.Functions;
 import com.clothes.manager.controller.payload.NewProductPayload;
-import com.clothes.manager.dto.Category;
 import com.clothes.manager.dto.Product;
 import com.clothes.manager.exception.error.BadRequestException;
 import org.junit.jupiter.api.Assertions;
@@ -28,9 +27,9 @@ class ProductsControllerTest {
     @Mock
     ProductsClient productsClient;
     @Mock
-    CategoriesClient categoriesClient;
+    ProductClient productClient;
     @Mock
-    CategoryClient categoryClient;
+    CategoriesClient categoriesClient;
     @Mock
     Functions functions;
 
@@ -38,24 +37,39 @@ class ProductsControllerTest {
     ProductsController controller;
 
     @Test
-    @DisplayName("createNewProduct: should create a product and redirect to the product page")
-    void createNewProduct_RequestIsValid_RedirectsToProductPage() {
+    @DisplayName("createNewProduct: should create a product, assign category, and redirect to the product page")
+    void createNewProduct_WithCategory_RedirectsToProductPage() {
         var payload = new NewProductPayload("Iphone 16", "Cool thing", 3);
         var model = new ConcurrentModel();
         BindingResult bindingResult = new BeanPropertyBindingResult(payload, "newProductPayload");
 
-        var category = new Category(3, "Phones", null, List.of());
-        Mockito.when(categoryClient.findCategoryById(3)).thenReturn(category);
-        Mockito.when(productsClient.createProduct("Iphone 16", "Cool thing", category))
-                .thenReturn(new Product(1, "Iphone 16", "Cool thing", category));
+        Mockito.when(productsClient.createProduct("Iphone 16", "Cool thing", null))
+                .thenReturn(new Product(1, "Iphone 16", "Cool thing", null));
 
         var result = this.controller.createNewProduct(payload, bindingResult, model);
 
         Assertions.assertEquals("redirect:/catalogue/products/1", result);
 
-        Mockito.verify(this.categoryClient).findCategoryById(3);
-        Mockito.verify(this.productsClient).createProduct("Iphone 16", "Cool thing", category);
-        Mockito.verifyNoMoreInteractions(this.productsClient);
+        Mockito.verify(this.productsClient).createProduct("Iphone 16", "Cool thing", null);
+        Mockito.verify(this.productClient).assignProductToCategory(1, 3);
+    }
+
+    @Test
+    @DisplayName("createNewProduct: without category redirects to assign page")
+    void createNewProduct_WithoutCategory_RedirectsToAssign() {
+        var payload = new NewProductPayload("Iphone 16", "Cool thing", null);
+        var model = new ConcurrentModel();
+        BindingResult bindingResult = new BeanPropertyBindingResult(payload, "newProductPayload");
+
+        Mockito.when(productsClient.createProduct("Iphone 16", "Cool thing", null))
+                .thenReturn(new Product(1, "Iphone 16", "Cool thing", null));
+
+        var result = this.controller.createNewProduct(payload, bindingResult, model);
+
+        Assertions.assertEquals("redirect:/catalogue/products/1/assign_product_to_category", result);
+
+        Mockito.verify(this.productsClient).createProduct("Iphone 16", "Cool thing", null);
+        Mockito.verifyNoInteractions(this.productClient);
     }
 
     @Test
@@ -65,11 +79,9 @@ class ProductsControllerTest {
         var model = new ConcurrentModel();
         BindingResult bindingResult = new BeanPropertyBindingResult(payload, "newProductPayload");
 
-        var category = new Category(1, "Cat", null, List.of());
-        Mockito.when(categoryClient.findCategoryById(1)).thenReturn(category);
         Mockito.doThrow(new BadRequestException(List.of("error 1", "error 2")))
                 .when(this.productsClient)
-                .createProduct(" ", null, category);
+                .createProduct(" ", null, null);
 
         Mockito.when(categoriesClient.getAllCategories("")).thenReturn(List.of());
 
@@ -79,7 +91,7 @@ class ProductsControllerTest {
         Assertions.assertEquals(payload, model.getAttribute("payload"));
         Assertions.assertEquals(List.of("error 1", "error 2"), model.getAttribute("errors"));
 
-        Mockito.verify(this.productsClient).createProduct(" ", null, category);
+        Mockito.verify(this.productsClient).createProduct(" ", null, null);
         Mockito.verifyNoMoreInteractions(this.productsClient);
     }
 }

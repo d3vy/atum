@@ -85,8 +85,9 @@ public class ProductController {
             return "redirect:/catalogue/products/%d".formatted(product.id());
         } catch (BadRequestException e) {
             model.addAttribute("error", "Не удалось назначить категорию: " + e.getMessage());
+            model.addAttribute("categories", this.categoriesClient.getAllCategories(""));
             model.addAttribute("activeNav", "products");
-            return "catalogue/products/edit_product";
+            return "catalogue/products/assign_product_to_category";
         }
 
     }

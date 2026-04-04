@@ -32,13 +32,18 @@
             </div>
             <div>
                 <label for="description" class="block text-sm font-medium text-stone-700">Description</label>
+                <p class="mt-1 text-sm text-stone-500">At least 10 characters (required by the catalogue API).</p>
                 <textarea id="description" name="description" rows="4" data-th-text="${payload?.description}"
+                          minlength="10" maxlength="1000"
+                          placeholder="Describe the product in at least 10 characters…"
                           class="mt-2 w-full resize-y rounded-xl border border-stone-200 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
             </div>
             <div>
-                <label for="categoryId" class="block text-sm font-medium text-stone-700">Category ID</label>
+                <label for="categoryId" class="block text-sm font-medium text-stone-700">Category ID <span class="font-normal text-stone-500">(optional)</span></label>
+                <p class="mt-1 text-sm text-stone-500">Leave empty to choose a category on the next step after the product is created.</p>
                 <textarea id="categoryId" name="categoryId" rows="2" data-th-text="${payload?.categoryId}"
-                          class="mt-2 w-full resize-y rounded-xl border border-stone-200 bg-white px-4 py-3 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
+                          class="mt-2 w-full resize-y rounded-xl border border-stone-200 bg-white px-4 py-3 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+                          placeholder="e.g. 3"></textarea>
             </div>
             <button type="submit"
                     class="inline-flex items-center justify-center rounded-xl bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-800">

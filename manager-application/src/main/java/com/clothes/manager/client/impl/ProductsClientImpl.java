@@ -4,10 +4,12 @@ import com.clothes.manager.client.general.ProductsClient;
 import com.clothes.manager.controller.payload.NewProductPayload;
 import com.clothes.manager.dto.Category;
 import com.clothes.manager.dto.Product;
+import com.clothes.manager.exception.error.BadRequestException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -64,12 +66,18 @@ public class ProductsClientImpl implements ProductsClient {
         log.info("Creating a new product with title: {}", title);
         Integer categoryId = category != null ? category.id() : null;
         NewProductPayload payload = new NewProductPayload(title, description, categoryId);
-        return this.restClient
-                .post()
-                .uri("/api/v1/catalogue/products")
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(payload)
-                .retrieve()
-                .body(Product.class);
+        try {
+            return this.restClient
+                    .post()
+                    .uri("/api/v1/catalogue/products")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(payload)
+                    .retrieve()
+                    .body(Product.class);
+        } catch (HttpClientErrorException.BadRequest e) {
+            log.warn("Catalogue rejected create product request: {}", e.getMessage());
+            throw new BadRequestException(List.of(
+                    "Description must be at least 10 characters (and title between 3 and 50 characters) per catalogue rules."));
+        }
     }
 }

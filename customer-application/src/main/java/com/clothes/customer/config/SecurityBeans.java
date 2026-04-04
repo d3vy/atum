@@ -18,8 +18,9 @@ public class SecurityBeans {
     public SecurityWebFilterChain metricsSecurityWebFilterChain(ServerHttpSecurity http) {
         return http
                 .securityMatcher(pathMatchers("/actuator/**"))
-                .authorizeExchange(customizer -> customizer.pathMatchers("/actuator/**")
-                        .hasAuthority("SCOPE_metrics"))
+                .authorizeExchange(customizer -> customizer
+                        .pathMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        .pathMatchers("/actuator/**").hasAuthority("SCOPE_metrics"))
                 .oauth2ResourceServer(customizer -> customizer.jwt(Customizer.withDefaults()))
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .securityContextRepository(NoOpServerSecurityContextRepository.getInstance())

@@ -18,6 +18,8 @@ public class SecurityBeans {
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**")
                         .permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**")
+                        .permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/catalogue/products", "/api/v1/catalogue/categories")
                         .hasAuthority("SCOPE_edit_catalogue")
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/catalogue/products/{productId:\\d+}", "/api/v1/catalogue/categories/{categoryId}")

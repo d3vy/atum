@@ -26,7 +26,9 @@ public class SecurityBeans {
                         .requestMatchers(HttpMethod.DELETE, "/instances/*")
                         .requestMatchers("/actuator/**"))
                 .oauth2ResourceServer(customizer -> customizer.jwt(Customizer.withDefaults()))
-                .authorizeHttpRequests(customizer -> customizer.requestMatchers("/instances", "/instances/*")
+                .authorizeHttpRequests(customizer -> customizer
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        .requestMatchers("/instances", "/instances/*")
                         .hasAuthority("SCOPE_metrics_server")
                         .requestMatchers("/actuator/**").hasAuthority("SCOPE_metrics")
                         .anyRequest().denyAll())

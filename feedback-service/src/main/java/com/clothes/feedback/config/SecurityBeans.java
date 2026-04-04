@@ -16,6 +16,8 @@ public class SecurityBeans {
                 .authorizeExchange(configurer -> configurer
                         .pathMatchers("/webjars/**", "/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**")
                         .permitAll()
+                        .pathMatchers("/actuator/health", "/actuator/health/**")
+                        .permitAll()
                         .pathMatchers("/actuator/**").hasAuthority("SCOPE_metrics")
                         .anyExchange().authenticated())
                 .oauth2ResourceServer(customizer -> customizer.jwt(Customizer.withDefaults()))

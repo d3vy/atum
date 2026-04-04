@@ -23,6 +23,13 @@ services:
       - --import-realm
     networks:
       - atum-network
+    healthcheck:
+      # Image has no curl; bash /dev/tcp waits until HTTP port accepts connections
+      test: ["CMD-SHELL", "bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
 
   victoria-metrics:
     image: victoriametrics/victoria-metrics:v1.93.12
@@ -48,6 +55,12 @@ services:
       POSTGRES_DB: products_catalogue_database
     networks:
       - atum-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   feedback-db:
     image: mongo:7
@@ -57,6 +70,12 @@ services:
       - '27017:27017'
     networks:
       - atum-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
 
   admin-server:
     build:
@@ -72,9 +91,17 @@ services:
     ports:
       - '8085:8085'
     depends_on:
-      - keycloak
+      keycloak:
+        condition: service_healthy
     networks:
       - atum-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8085/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
 
   catalogue-service:
     build:
@@ -91,10 +118,19 @@ services:
     ports:
       - '8080:8080'
     depends_on:
-      - catalogue-db
-      - keycloak
+      catalogue-db:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
     networks:
       - atum-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
 
   feedback-service:
     build:
@@ -110,10 +146,19 @@ services:
     ports:
       - '8083:8083'
     depends_on:
-      - feedback-db
-      - keycloak
+      feedback-db:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
     networks:
       - atum-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8083/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
 
   customer-application:
     build:
@@ -130,9 +175,17 @@ services:
     ports:
       - '8084:8084'
     depends_on:
-      - feedback-service
+      feedback-service:
+        condition: service_healthy
     networks:
       - atum-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8084/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
 
   manager-application:
     build:
@@ -150,9 +203,17 @@ services:
     ports:
       - '8081:8081'
     depends_on:
-      - catalogue-service
+      catalogue-service:
+        condition: service_healthy
     networks:
       - atum-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8081/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
 
 networks:
   atum-network:

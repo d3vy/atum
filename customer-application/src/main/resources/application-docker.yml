@@ -20,6 +20,10 @@ spring:
         provider:
           keycloak:
             issuer-uri: http://keycloak:8080/realms/atum
+            authorization-uri: http://localhost:8082/realms/atum/protocol/openid-connect/auth
+            token-uri: http://keycloak:8080/realms/atum/protocol/openid-connect/token
+            user-info-uri: http://keycloak:8080/realms/atum/protocol/openid-connect/userinfo
+            jwk-set-uri: http://keycloak:8080/realms/atum/protocol/openid-connect/certs
             userNameAttribute: preferred_username
         registration:
           keycloak:
@@ -40,7 +44,8 @@ spring:
 
       resourceserver:
         jwt:
-          issuer-uri: http://keycloak:8080/realms/atum
+          issuer-uri: http://localhost:8082/realms/atum
+          jwk-set-uri: http://keycloak:8080/realms/atum/protocol/openid-connect/certs
 
 atum:
   services:

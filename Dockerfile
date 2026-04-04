@@ -8,6 +8,10 @@ RUN java -Djarmode=layertools -jar application.jar extract --destination extract
 
 FROM eclipse-temurin:21.0.2_13-jdk-jammy
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN addgroup spring-boot-group && adduser --ingroup spring-boot-group --disabled-password spring-boot
 
 WORKDIR /application

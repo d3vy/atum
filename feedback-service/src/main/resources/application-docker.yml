@@ -31,7 +31,8 @@ spring:
               - metrics_server
       resourceserver:
         jwt:
-          issuer-uri: http://keycloak:8080/realms/atum
+          issuer-uri: http://localhost:8082/realms/atum
+          jwk-set-uri: http://keycloak:8080/realms/atum/protocol/openid-connect/certs
 
   jpa:
     hibernate:

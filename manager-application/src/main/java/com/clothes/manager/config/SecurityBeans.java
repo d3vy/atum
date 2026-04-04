@@ -1,8 +1,8 @@
 package com.clothes.manager.config;
 
-import jakarta.annotation.Priority;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -23,12 +23,21 @@ import java.util.stream.Stream;
 public class SecurityBeans {
 
     @Bean
-    @Priority(0)
+    @Order(0)
+    public SecurityFilterChain actuatorHealthSecurityFilterChain(HttpSecurity http) throws Exception {
+        return http
+                .securityMatcher("/actuator/health", "/actuator/health/**")
+                .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests.anyRequest().permitAll())
+                .sessionManagement(customizer -> customizer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .build();
+    }
+
+    @Bean
+    @Order(1)
     public SecurityFilterChain metricsSecurityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .securityMatcher("/actuator/**")
                 .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
-                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/actuator/**").hasAuthority("SCOPE_metrics")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(customizer -> customizer.jwt(Customizer.withDefaults()))
@@ -38,13 +47,13 @@ public class SecurityBeans {
 
 
     @Bean
-    @Priority(1)
+    @Order(2)
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
                         .anyRequest().hasRole("MANAGER")
                 )
-                .oauth2Login(Customizer.withDefaults())
+                .oauth2Login(oauth2 -> oauth2.defaultSuccessUrl("/catalogue/products/list", false))
                 .oauth2Client(Customizer.withDefaults())
                 .build();
     }
@@ -52,6 +61,7 @@ public class SecurityBeans {
     @Bean
     public OAuth2UserService<OidcUserRequest, OidcUser> oAuth2UserService() {
         OidcUserService oidcUserService = new OidcUserService();
+        oidcUserService.setRetrieveUserInfo(request -> false);
         return userRequest -> {
             OidcUser oidcUser = oidcUserService.loadUser(userRequest);
             List<GrantedAuthority> authorities =

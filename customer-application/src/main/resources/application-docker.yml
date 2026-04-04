@@ -48,6 +48,8 @@ spring:
           jwk-set-uri: http://keycloak:8080/realms/atum/protocol/openid-connect/certs
 
 atum:
+  oauth2:
+    keycloak-public-issuer-uri: http://localhost:8082/realms/atum
   services:
     catalogue:
       uri: http://catalogue-service:8080

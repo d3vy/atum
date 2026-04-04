@@ -1,12 +1,18 @@
 name: atum
 
+# Do not pass secrets as environment: VAR: ${VAR} when env_file: .env is used — for the same
+# variable name, Compose substitutes ${VAR} from the host shell first, which overrides the
+# project .env file and can inject stale exported secrets. Put secrets only in .env and load
+# them via env_file (or use distinct names for Compose interpolation).
+
 services:
 
+  # --import-realm: if realm "atum" already exists in Keycloak storage, import is SKIPPED
+  # (editing realm-export.json alone does not update an existing realm). After changing the
+  # export, recreate the container so storage is empty, or delete the realm in Admin UI, then restart.
   keycloak:
     image: quay.io/keycloak/keycloak:25.0.2
     environment:
-      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
-      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
       KC_HTTP_ENABLED: "true"
       KC_HOSTNAME_URL: "http://localhost:8082"
       KC_HOSTNAME_ADMIN_URL: "http://localhost:8082"
@@ -85,7 +91,6 @@ services:
         JAR_FILE: admin-server/target/admin-server-25.1.1-SNAPSHOT-exec.jar
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      ADMIN_SERVER_CLIENT_SECRET: ${ADMIN_SERVER_CLIENT_SECRET}
     env_file:
       - .env
     ports:
@@ -111,8 +116,6 @@ services:
         JAR_FILE: catalogue-service/target/catalogue-service-25.1.1-SNAPSHOT-exec.jar
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      CATALOGUE_SERVICE_CLIENT_SECRET: ${CATALOGUE_SERVICE_CLIENT_SECRET}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     env_file:
       - .env
     ports:
@@ -140,7 +143,6 @@ services:
         JAR_FILE: feedback-service/target/feedback-service-25.1.1-SNAPSHOT-exec.jar
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      FEEDBACK_SERVICE_CLIENT_SECRET: ${FEEDBACK_SERVICE_CLIENT_SECRET}
     env_file:
       - .env
     ports:
@@ -168,13 +170,13 @@ services:
         JAR_FILE: customer-application/target/customer-application-25.1.1-SNAPSHOT-exec.jar
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      CUSTOMER_APPLICATION_CLIENT_SECRET: ${CUSTOMER_APPLICATION_CLIENT_SECRET}
-      CUSTOMER_APPLICATION_METRICS_CLIENT_SECRET: ${CUSTOMER_APPLICATION_METRICS_CLIENT_SECRET}
     env_file:
       - .env
     ports:
       - '8084:8084'
     depends_on:
+      keycloak:
+        condition: service_healthy
       feedback-service:
         condition: service_healthy
     networks:
@@ -195,9 +197,6 @@ services:
         JAR_FILE: manager-application/target/manager-application-25.1.1-SNAPSHOT-exec.jar
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      MANAGER_APPLICATION_CLIENT_SECRET: ${MANAGER_APPLICATION_CLIENT_SECRET}
-      MANAGER_APPLICATION_METRICS_CLIENT_SECRET: ${MANAGER_APPLICATION_METRICS_CLIENT_SECRET}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     env_file:
       - .env
     ports:

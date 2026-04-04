@@ -60,6 +60,10 @@ spring:
     schemas:
       - user_management
 
+atum:
+  oauth2:
+    keycloak-public-issuer-uri: http://localhost:8082/realms/atum
+
 catalogue:
   service:
     base:

@@ -34,3 +34,4 @@ build/
 
 *.env
 *.cursorrules
+realm-export.json

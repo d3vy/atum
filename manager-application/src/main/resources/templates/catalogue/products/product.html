@@ -6,47 +6,47 @@
 <body>
 <div th:fragment="main" class="mx-auto max-w-3xl space-y-8">
     <a data-th-href="@{/catalogue/products/list}"
-       class="inline-flex items-center gap-2 text-sm font-medium text-violet-300/90 transition hover:text-violet-200">
+       class="inline-flex items-center gap-2 text-sm font-medium text-teal-700 transition hover:text-teal-900">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
         </svg>
         Back to products
     </a>
 
-    <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-8 shadow-card backdrop-blur">
-        <h1 data-th-text="${product.title}" class="font-display text-3xl font-semibold text-white sm:text-4xl"></h1>
+    <div class="rounded-2xl border border-stone-200 bg-white p-8 shadow-card">
+        <h1 data-th-text="${product.title}" class="text-3xl font-semibold text-stone-900 sm:text-4xl"></h1>
 
-        <dl class="mt-8 space-y-4 border-t border-white/10 pt-8 text-sm">
+        <dl class="mt-8 space-y-4 border-t border-stone-200 pt-8 text-sm">
             <div class="flex flex-wrap gap-2">
                 <dt class="text-stone-500">ID</dt>
-                <dd data-th-text="${product.id}" class="font-mono text-stone-200"></dd>
+                <dd data-th-text="${product.id}" class="font-mono text-stone-800"></dd>
             </div>
             <div class="flex flex-wrap gap-2">
                 <dt class="text-stone-500">Title</dt>
-                <dd data-th-text="${product.title}" class="text-stone-200"></dd>
+                <dd data-th-text="${product.title}" class="text-stone-800"></dd>
             </div>
             <div>
                 <dt class="text-stone-500">Description</dt>
-                <dd data-th-text="${product.description}" class="mt-1 text-stone-300 leading-relaxed"></dd>
+                <dd data-th-text="${product.description}" class="mt-1 leading-relaxed text-stone-600"></dd>
             </div>
             <div class="flex flex-wrap gap-2">
                 <dt class="text-stone-500">Category</dt>
-                <dd data-th-text="${product.category != null ? product.category.title : 'None'}" class="text-stone-200"></dd>
+                <dd data-th-text="${product.category != null ? product.category.title : 'None'}" class="text-stone-800"></dd>
             </div>
         </dl>
 
-        <div class="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-8">
+        <div class="mt-8 flex flex-wrap gap-3 border-t border-stone-200 pt-8">
             <a data-th-href="@{/catalogue/products/{productId}/edit_product(productId=${product.id})}"
-               class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-fuchsia-500">
+               class="inline-flex items-center justify-center rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800">
                 Edit
             </a>
             <a data-th-href="@{/catalogue/products/{productId}/assign_product_to_category(productId=${product.id})}"
-               class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-stone-200 transition hover:bg-white/10">
+               class="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition hover:bg-stone-50">
                 Assign category
             </a>
             <form method="post" data-th-action="@{/catalogue/products/{productId}/delete_product(productId=${product.id})}" class="inline">
                 <button type="submit"
-                        class="inline-flex items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/10 px-5 py-2.5 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/20">
+                        class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-5 py-2.5 text-sm font-semibold text-rose-800 transition hover:bg-rose-100">
                     Delete
                 </button>
             </form>

@@ -6,44 +6,44 @@
 <body>
 <div th:fragment="main" class="mx-auto max-w-2xl space-y-8">
     <a data-th-href="@{/catalogue/categories/list}"
-       class="inline-flex items-center gap-2 text-sm font-medium text-fuchsia-300/90 transition hover:text-fuchsia-200">
+       class="inline-flex items-center gap-2 text-sm font-medium text-teal-700 transition hover:text-teal-900">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
         </svg>
         Back to categories
     </a>
 
-    <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-8 shadow-card backdrop-blur">
-        <p class="text-sm font-medium uppercase tracking-[0.2em] text-fuchsia-400/90">Edit</p>
-        <h1 class="mt-2 font-display text-3xl font-semibold text-white" data-th-text="'Edit · ' + ${category.title}">Edit category</h1>
+    <div class="rounded-2xl border border-stone-200 bg-white p-8 shadow-card">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Edit</p>
+        <h1 class="mt-2 text-3xl font-semibold text-stone-900" data-th-text="'Edit · ' + ${category.title}">Edit category</h1>
 
         <form method="post"
               data-th-action="@{/catalogue/categories/{categoryId}/edit_category(categoryId=${category.id})}"
               data-th-object="${category}"
               class="mt-8 space-y-5">
             <div>
-                <label for="edit-cat-title" class="block text-sm font-medium text-stone-300">Category title</label>
+                <label for="edit-cat-title" class="block text-sm font-medium text-stone-700">Category title</label>
                 <input id="edit-cat-title" type="text"
                        data-th-field="*{title}"
                        required
-                       class="mt-2 w-full rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 text-stone-100 focus:border-fuchsia-500/40 focus:outline-none focus:ring-2 focus:ring-fuchsia-500/25">
+                       class="mt-2 w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20">
             </div>
             <div>
-                <label for="edit-parent-id" class="block text-sm font-medium text-stone-300">Parent ID (optional)</label>
+                <label for="edit-parent-id" class="block text-sm font-medium text-stone-700">Parent ID (optional)</label>
                 <input id="edit-parent-id" type="text" name="parentId"
                        data-th-value="${category.parent != null ? category.parent.id : ''}"
-                       class="mt-2 w-full rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 font-mono text-sm text-stone-100 focus:border-fuchsia-500/40 focus:outline-none focus:ring-2 focus:ring-fuchsia-500/25">
+                       class="mt-2 w-full rounded-xl border border-stone-200 bg-white px-4 py-3 font-mono text-sm text-stone-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20">
             </div>
             <div class="flex flex-wrap gap-3 pt-2">
                 <button type="submit"
-                        class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+                        class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500/40">
                     Save changes
                 </button>
             </div>
         </form>
         <form method="post" data-th-action="@{/catalogue/categories/{categoryId}/delete_category(categoryId=${category.id})}" class="mt-4">
             <button type="submit"
-                    class="inline-flex items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/10 px-6 py-3 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/20"
+                    class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-6 py-3 text-sm font-semibold text-rose-800 transition hover:bg-rose-100"
                     onclick="return confirm('Delete this category?');">
                 Delete category
             </button>
